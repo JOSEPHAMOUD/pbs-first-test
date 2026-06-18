@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBS Group — Brickwork &amp; Blockwork, Sydney</title>
+<meta name="description" content="PBS Group lays brick and block for custom homes, multi-residential and commercial developments across Sydney. Resourced properly. Finished properly. Handed over on time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15110e;
+    --ink-soft:#2c2620;
+    --paper:#f1eee8;
+    --mortar:#e3ddd2;
+    --clay:#15110e;
+    --clay-deep:#15110e;
+    --steel:#6f6b63;
+    --line:rgba(21,17,14,.14);
+    --line-light:rgba(255,255,255,.16);
+    --maxw:1280px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Hanken Grotesk',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.25rem,4vw,3.5rem)}
+
+  /* ---------- type ---------- */
+  .display{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:.98;letter-spacing:-.01em}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--clay);display:inline-flex;align-items:center;gap:.7rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:8px;background:var(--clay);
+    box-shadow:11px 0 0 var(--clay);display:inline-block;flex:none}
+  .mono{font-family:'IBM Plex Mono',monospace}
+
+  /* ---------- nav ---------- */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:60;
+    transition:background .35s ease,box-shadow .35s ease;}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;
+    padding:1.1rem clamp(1.25rem,4vw,3.5rem);}
+  .nav-logo{height:42px;width:auto;transition:opacity .3s}
+  .nav-logo.dark{display:none}
+  .nav-links{display:flex;align-items:center;gap:2.2rem}
+  .nav-links a{font-size:.82rem;font-weight:600;letter-spacing:.04em;color:#fff;
+    text-transform:uppercase;transition:color .25s;position:relative}
+  .nav-links a.quote{border:1.5px solid rgba(255,255,255,.55);padding:.55rem 1.1rem;border-radius:2px}
+  .nav-links a:not(.quote)::after{content:"";position:absolute;left:0;bottom:-5px;height:1.5px;width:0;background:currentColor;transition:width .28s}
+  .nav-links a:not(.quote):hover::after{width:100%}
+  .nav-links a.quote:hover{background:#fff;color:var(--ink);border-color:#fff}
+  header.nav.scrolled{background:var(--paper);box-shadow:0 1px 0 var(--line)}
+  header.nav.scrolled .nav-logo.light{display:none}
+  header.nav.scrolled .nav-logo.dark{display:block}
+  header.nav.scrolled .nav-links a{color:var(--ink)}
+  header.nav.scrolled .nav-links a.quote{border-color:var(--ink);background:var(--ink);color:#fff}
+  header.nav.scrolled .nav-links a.quote:hover{background:var(--ink-soft);border-color:var(--ink-soft)}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;width:30px;height:22px;position:relative}
+  .nav-toggle span{position:absolute;left:0;height:2px;width:100%;background:#fff;transition:.3s}
+  .nav-toggle span:nth-child(1){top:0}.nav-toggle span:nth-child(2){top:10px}.nav-toggle span:nth-child(3){top:20px}
+  header.nav.scrolled .nav-toggle span{background:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;
+    color:#fff;overflow:hidden}
+  .hero .eyebrow::before{background:rgba(255,255,255,.9);box-shadow:11px 0 0 rgba(255,255,255,.9)}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);
+    animation:slowzoom 18s ease-out forwards}
+  @keyframes slowzoom{to{transform:scale(1)}}
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,8,6,.55) 0%,rgba(10,8,6,.18) 38%,rgba(10,8,6,.72) 100%)}
+  .hero-inner{position:relative;z-index:2;width:100%;padding-bottom:clamp(2.5rem,6vw,5rem);padding-top:7rem}
+  .hero h1{font-size:clamp(3.1rem,10vw,9rem);max-width:14ch}
+  .hero h1 .ln{display:block;overflow:hidden}
+  .hero h1 .ln span{display:block;transform:translateY(108%);
+    animation:rise .9s cubic-bezier(.22,1,.36,1) forwards}
+  .hero h1 .ln:nth-child(2) span{animation-delay:.12s}
+  @keyframes rise{to{transform:translateY(0)}}
+  .hero-sub{max-width:46ch;margin-top:1.6rem;font-size:clamp(1rem,1.6vw,1.22rem);
+    color:rgba(255,255,255,.9);font-weight:400;opacity:0;animation:fadeup .8s ease .5s forwards}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.1rem;opacity:0;animation:fadeup .8s ease .65s forwards}
+  @keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .btn{font-family:'Hanken Grotesk';font-weight:600;font-size:.92rem;letter-spacing:.02em;
+    padding:.95rem 1.7rem;border-radius:2px;cursor:pointer;transition:.25s;display:inline-block;border:1.5px solid transparent}
+  .btn-primary{background:#fff;color:var(--ink)}
+  .btn-primary:hover{background:transparent;color:#fff;border-color:#fff}
+  .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+  .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+  .hero-meta{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.22)}
+  .hero-meta .wrap{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;padding-top:1rem;padding-bottom:1.4rem;
+    font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.12em;
+    text-transform:uppercase;color:rgba(255,255,255,.82)}
+  .hero-meta b{color:#fff;font-weight:600}
+
+  /* ---------- coursed divider ---------- */
+  .course{height:1px;background:var(--line);position:relative}
+  .course::before{content:"";position:absolute;left:0;top:-3px;width:60px;height:7px;background:var(--clay)}
+
+  /* ---------- intro / positioning ---------- */
+  .intro{padding:clamp(4.5rem,9vw,8rem) 0}
+  .intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2.5rem,6vw,6rem);align-items:end}
+  .intro h2{font-size:clamp(1.9rem,3.6vw,3.3rem);font-weight:600;letter-spacing:-.01em;margin-top:1.4rem;line-height:1.1}
+  .intro h2 em{font-style:italic;color:var(--clay)}
+  .intro p.lede{margin-top:1.5rem;font-size:1.06rem;color:var(--ink-soft);max-width:52ch}
+  .stat-stack{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .stat{padding:1.4rem 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+  .stat .n{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1}
+  .stat .l{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);text-align:right;max-width:16ch}
+
+  /* ---------- services ---------- */
+  .services{background:var(--ink);color:var(--paper);padding:clamp(4.5rem,9vw,8rem) 0}
+  .services .eyebrow{color:#fff}
+  .services .eyebrow::before{background:#fff;box-shadow:11px 0 0 #fff}
+  .services-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:3rem}
+  .services-head h2{font-size:clamp(2rem,4.6vw,4rem);font-weight:700;line-height:1;max-width:18ch}
+  .services-head p{max-width:34ch;color:rgba(255,255,255,.62);font-size:.98rem}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-light)}
+  .svc{padding:1.9rem 1.5rem 2.2rem 0;border-bottom:1px solid var(--line-light);position:relative}
+  .svc:nth-child(4n) .svc-pad{padding-right:0}
+  .svc .num{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.1em}
+  .svc h3{font-family:'Playfair Display',serif;font-weight:600;font-size:1.35rem;margin:.9rem 0 .5rem}
+  .svc p{font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.45}
+  .svc::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:#fff;transition:width .4s}
+  .svc:hover::after{width:100%}
+
+  /* ---------- work / the wall ---------- */
+  .work{padding:clamp(4.5rem,9vw,8rem) 0 clamp(2rem,4vw,3rem)}
+  .work-head{max-width:60ch;margin-bottom:3.2rem}
+  .work-head h2{font-size:clamp(2rem,4.6vw,4rem);font-weight:700;line-height:1.02;margin-top:1.2rem}
+  .work-head p{margin-top:1.2rem;color:var(--ink-soft);font-size:1.04rem}
+  .project{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);
+    align-items:center;padding:clamp(2.5rem,5vw,4.5rem) 0;border-top:1px solid var(--line)}
+  .project:last-of-type{border-bottom:1px solid var(--line)}
+  .project.flip .p-media{order:2}
+  .p-media{overflow:hidden;border-radius:2px;background:var(--mortar)}
+  .p-media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+  .project:hover .p-media img{transform:scale(1.05)}
+  .p-index{font-family:'IBM Plex Mono',monospace;font-size:.8rem;letter-spacing:.14em;color:var(--clay)}
+  .p-name{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.04;margin:.7rem 0 .35rem}
+  .p-loc{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+  .p-desc{margin:1.3rem 0 1.6rem;color:var(--ink-soft);font-size:1rem;max-width:46ch}
+  .spec{border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace}
+  .spec .row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.82rem}
+  .spec .row .k{color:var(--steel);letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+  .spec .row .v{text-align:right;font-weight:500}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- promise band ---------- */
+  .promise{background:var(--mortar);padding:clamp(4.5rem,9vw,7.5rem) 0}
+  .promise-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:2.8rem}
+  .promise-head h2{font-size:clamp(1.9rem,4vw,3.2rem);font-weight:700;max-width:16ch;line-height:1.04}
+  .promise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+  .pr{padding:2.1rem 2rem 2.1rem 0;border-top:1px solid var(--line)}
+  .pr:nth-child(1),.pr:nth-child(2){border-top:1.5px solid var(--ink)}
+  .pr h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;margin-bottom:.5rem;display:flex;align-items:baseline;gap:.7rem}
+  .pr h3 .t{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--clay);font-weight:500}
+  .pr p{color:var(--ink-soft);font-size:.96rem;max-width:42ch}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--ink);color:var(--paper);padding:clamp(4.5rem,9vw,8rem) 0 clamp(3rem,5vw,4rem)}
+  .contact .eyebrow{color:#fff}
+  .contact .eyebrow::before{background:#fff;box-shadow:11px 0 0 #fff}
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2.5rem,6vw,5rem);align-items:start}
+  .contact h2{font-size:clamp(2.2rem,5vw,4.4rem);font-weight:700;line-height:1;margin-top:1.3rem}
+  .contact h2 em{font-style:italic;color:#fff}
+  .contact .lede{margin-top:1.5rem;color:rgba(255,255,255,.66);max-width:42ch;font-size:1.04rem}
+  .cbtns{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.9rem}
+  .ccard{border:1px solid var(--line-light);border-radius:3px;padding:1.8rem}
+  .ccard .lbl{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .cline{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line-light);align-items:center}
+  .cline:last-child{border-bottom:none;padding-bottom:0}
+  .cline .ck{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .cline .cv{font-weight:600;font-size:1.02rem}
+  .cline a.cv:hover{color:rgba(255,255,255,.6)}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.55);border-top:1px solid var(--line-light)}
+  .foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;padding:2.4rem 0}
+  .foot-logo{height:46px;width:auto}
+  .foot-meta{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-align:right;line-height:1.7}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .intro-grid{grid-template-columns:1fr;gap:2.5rem}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .svc{padding-right:1.2rem}
+    .promise-grid{grid-template-columns:1fr}
+    .pr:nth-child(2){border-top:1px solid var(--line)}
+    .contact-grid{grid-template-columns:1fr}
+    .project{grid-template-columns:1fr;gap:1.4rem}
+    .project.flip .p-media{order:0}
+  }
+  @media(max-width:640px){
+    .nav-links{position:fixed;inset:0;background:var(--ink);flex-direction:column;
+      justify-content:center;gap:2rem;transform:translateX(100%);transition:transform .4s ease}
+    .nav-links.open{transform:none}
+    .nav-links a{color:#fff;font-size:1.3rem}
+    header.nav.scrolled .nav-links a{color:#fff}
+    .nav-toggle{display:block;z-index:70}
+    .svc-grid{grid-template-columns:1fr}
+    .stat .l{max-width:11ch}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .hero h1 .ln span{transform:none}
+    .hero-sub,.hero-cta{opacity:1}
+    .reveal{opacity:1;transform:none}
+    .hero-bg img{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" aria-label="PBS Group home">
+      <img src="assets/img/logo-white.png" alt="PBS Group" class="nav-logo light">
+      <img src="assets/img/logo.png" alt="PBS Group" class="nav-logo dark">
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#promise">Why PBS</a>
+      <a href="#contact" class="quote">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="assets/img/nelson-lg.jpg" alt="Feature perforated brickwork screen by PBS Group"></div>
+  <div class="hero-inner wrap">
+    <span class="eyebrow" style="color:rgba(255,255,255,.9);margin-bottom:1.4rem;display:inline-flex">Brick &amp; Blockwork · Sydney</span>
+    <h1 class="display">
+      <span class="ln"><span>The crew you</span></span>
+      <span class="ln"><span>want on site.</span></span>
+    </h1>
+    <p class="hero-sub">Brickwork and blockwork for custom homes, duplexes, multi-residential and commercial developments across Sydney — resourced properly, finished properly, handed over on time.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Request a quote</a>
+      <a href="#work" class="btn btn-ghost">See the work</a>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="wrap">
+      <span>Est. <b>Sydney, NSW</b></span>
+      <span>Project range <b>$100K – $15M</b></span>
+      <span>Boutique to <b>large-scale</b></span>
+      <span><b>Tier 1 ready</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div>
+      <span class="eyebrow">What we do</span>
+      <h2>We lay the brick and block that everything else gets built around — from a single luxury home to a <em>hundred-unit development.</em></h2>
+      <p class="lede">Same team, same standard, different crew size. PBS Group handles face brick, structural blockwork, retaining walls, brick facade systems and architectural feature masonry — with the WHS, SWMS, QA and defect management that commercial sites expect.</p>
+    </div>
+    <div class="stat-stack" aria-label="Company facts">
+      <div class="stat"><span class="n">5</span><span class="l">Core trades, one crew</span></div>
+      <div class="stat"><span class="n">$15M</span><span class="l">Top of typical project range</span></div>
+      <div class="stat"><span class="n">100%</span><span class="l">Licensed, insured &amp; compliant</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="course"></div></div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="services-head">
+      <div>
+        <span class="eyebrow">Services offered</span>
+        <h2 class="display" style="margin-top:1.2rem">Everything in masonry, under one trade.</h2>
+      </div>
+      <p>From structural walls that carry the building to the feature brickwork people actually notice.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><div class="svc-pad"><span class="num">01</span><h3>Brickwork</h3><p>Face brick, common brick and full clean-down across residential and commercial work.</p></div></div>
+      <div class="svc"><div class="svc-pad"><span class="num">02</span><h3>Blockwork</h3><p>Structural and non-structural blockwork, including core-filled and reinforced walls.</p></div></div>
+      <div class="svc"><div class="svc-pad"><span class="num">03</span><h3>Retaining walls</h3><p>Masonry retaining structures built to engineering detail and tolerance.</p></div></div>
+      <div class="svc"><div class="svc-pad"><span class="num">04</span><h3>Brick facade systems</h3><p>Facade and architectural masonry for multi-residential and mixed-use developments.</p></div></div>
+      <div class="svc"><div class="svc-pad"><span class="num">05</span><h3>Feature brickwork</h3><p>Soldier and header courses, perforated screens and decorative bonds.</p></div></div>
+      <div class="svc"><div class="svc-pad"><span class="num">06</span><h3>Structural masonry</h3><p>Load-bearing masonry built to carry, set out right the first time.</p></div></div>
+      <div class="svc"><div class="svc-pad"><span class="num">07</span><h3>Partition walls</h3><p>Internal masonry partitions and fire-rated separating walls.</p></div></div>
+      <div class="svc"><div class="svc-pad"><span class="num">08</span><h3>Civil / infrastructure</h3><p>Masonry for civil and infrastructure packages where durability matters.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <span class="eyebrow">Selected work</span>
+      <h2 class="display">Built across Sydney.</h2>
+      <p>A sample of completed brick and block packages — boutique infill through to large-scale residential precincts.</p>
+    </div>
+
+    <!-- Rouse Hill -->
+    <article class="project reveal">
+      <div class="p-media"><img src="assets/img/rousehill.jpg" alt="CivicWay residential development, Rouse Hill"></div>
+      <div class="p-body">
+        <span class="p-index">Project 01</span>
+        <h2 class="p-name">CivicWay</h2>
+        <div class="p-loc">Rouse Hill, NSW · Deicorp</div>
+        <p class="p-desc">A large-scale residential precinct: 400 apartments wrapped in face brick, with structural blockwork throughout. Resourced and programmed to hand over on time across a twelve-month run.</p>
+        <div class="spec">
+          <div class="row"><span class="k">Scope</span><span class="v">400 residential apartments</span></div>
+          <div class="row"><span class="k">Masonry</span><span class="v">900,000 face bricks · 200,000 bricks</span></div>
+          <div class="row"><span class="k">Contract value</span><span class="v">$2,800,000</span></div>
+          <div class="row"><span class="k">Duration</span><span class="v">12 months</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Alexandria -->
+    <article class="project flip reveal">
+      <div class="p-media"><img src="assets/img/alexandria.jpg" alt="71-91 Euston Road residential units, Alexandria"></div>
+      <div class="p-body">
+        <span class="p-index">Project 02</span>
+        <h2 class="p-name">71–91 Euston Rd</h2>
+        <div class="p-loc">Alexandria, NSW · Buildview Corp</div>
+        <p class="p-desc">Eighty residential units delivered with dark face brick and structural blockwork, including accessible entries and detailed setting-out around the building cores.</p>
+        <div class="spec">
+          <div class="row"><span class="k">Scope</span><span class="v">80 residential units</span></div>
+          <div class="row"><span class="k">Masonry</span><span class="v">200,000 bricks · 15,000 blocks</span></div>
+          <div class="row"><span class="k">Contract value</span><span class="v">$800,000</span></div>
+          <div class="row"><span class="k">Duration</span><span class="v">5 months</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Nelson -->
+    <article class="project reveal">
+      <div class="p-media"><img src="assets/img/nelson.jpg" alt="Perforated feature brick screen, 6 Edwards Road, Nelson"></div>
+      <div class="p-body">
+        <span class="p-index">Project 03</span>
+        <h2 class="p-name">6 Edwards Rd</h2>
+        <div class="p-loc">Nelson, NSW · Reitsma Constructions</div>
+        <p class="p-desc">A feature brickwork package centred on a perforated screen wall — 70,000 bricks laid to a precise open bond that filters light and frames the building's frontage.</p>
+        <div class="spec">
+          <div class="row"><span class="k">Scope</span><span class="v">Feature brickwork</span></div>
+          <div class="row"><span class="k">Masonry</span><span class="v">70,000 feature bricks</span></div>
+          <div class="row"><span class="k">Contract value</span><span class="v">$300,000</span></div>
+          <div class="row"><span class="k">Duration</span><span class="v">3 months</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Tallawong -->
+    <article class="project flip reveal">
+      <div class="p-media"><img src="assets/img/tallawong.jpg" alt="Conferta Avenue residential precinct, Tallawong"></div>
+      <div class="p-body">
+        <span class="p-index">Project 04</span>
+        <h2 class="p-name">2 Conferta Ave</h2>
+        <div class="p-loc">Tallawong, NSW</div>
+        <p class="p-desc">Brick and block across a multi-building residential precinct in Sydney's north-west growth corridor — the kind of large, repetitive program where resourcing and sequencing decide whether you finish on time.</p>
+        <div class="spec">
+          <div class="row"><span class="k">Scope</span><span class="v">Multi-residential precinct</span></div>
+          <div class="row"><span class="k">Work</span><span class="v">Brickwork &amp; structural blockwork</span></div>
+          <div class="row"><span class="k">Location</span><span class="v">North-west Sydney</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Greenacre -->
+    <article class="project reveal">
+      <div class="p-media"><img src="assets/img/greenacre.jpg" alt="Architectural brick archway, 93 Northcote Road, Greenacre"></div>
+      <div class="p-body">
+        <span class="p-index">Project 05</span>
+        <h2 class="p-name">93 Northcote Rd</h2>
+        <div class="p-loc">Greenacre, NSW</div>
+        <p class="p-desc">Architectural feature masonry on a custom residence — including a curved brick archway and gauged detailing that takes a steady hand and tight tolerances to get right.</p>
+        <div class="spec">
+          <div class="row"><span class="k">Scope</span><span class="v">Architectural feature masonry</span></div>
+          <div class="row"><span class="k">Work</span><span class="v">Face brick · arched detailing</span></div>
+          <div class="row"><span class="k">Type</span><span class="v">Custom residential</span></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="promise" id="promise">
+  <div class="wrap">
+    <div class="promise-head">
+      <div>
+        <span class="eyebrow">Why PBS</span>
+        <h2 class="display" style="margin-top:1.1rem">Resourced properly. Finished properly.</h2>
+      </div>
+    </div>
+    <div class="promise-grid">
+      <div class="pr"><h3><span class="t">01</span>Boutique to large-scale</h3><p>A single luxury home or a hundred-unit development — same team, same standard, scaled to the job.</p></div>
+      <div class="pr"><h3><span class="t">02</span>Tier 1 ready</h3><p>WHS, SWMS, QA and defect management built for commercial sites and head-contractor requirements.</p></div>
+      <div class="pr"><h3><span class="t">03</span>Fully licensed</h3><p>Licensed, insured and compliant — paperwork sorted before the first brick goes down.</p></div>
+      <div class="pr"><h3><span class="t">04</span>Programme on lock</h3><p>We show up, we resource the job, and we finish when we said we'd finish.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Start a project</span>
+      <h2 class="display">Let's get your <em>brickwork</em> sorted.</h2>
+      <p class="lede">Send through the drawings or scope and we'll get a quote back to you. Brick and block for builders across Sydney.</p>
+      <div class="cbtns">
+        <a href="tel:0490003266" class="btn btn-primary">Call 0490 003 266</a>
+        <a href="mailto:danny@pbsgroupaus.com" class="btn btn-ghost">Email us</a>
+      </div>
+    </div>
+    <div class="ccard">
+      <span class="lbl">Get in touch</span>
+      <div style="margin-top:1.2rem">
+        <div class="cline"><span class="ck">Contact</span><span class="cv">Danny</span></div>
+        <div class="cline"><span class="ck">Phone</span><a class="cv" href="tel:0490003266">0490 003 266</a></div>
+        <div class="cline"><span class="ck">Email</span><a class="cv" href="mailto:danny@pbsgroupaus.com">danny@pbsgroupaus.com</a></div>
+        <div class="cline"><span class="ck">Web</span><span class="cv">pbsgroup.com.au</span></div>
+        <div class="cline"><span class="ck">Based</span><span class="cv">Claremont Meadows, NSW</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <img src="assets/img/logo-white.png" alt="PBS Group" class="foot-logo">
+    <div class="foot-meta">
+      PBS GROUP AUS PTY LTD &nbsp;·&nbsp; ABN 38 617 535 421<br>
+      Unit 2, 145 Sunflower Drive, Claremont Meadows NSW 2747<br>
+      Brickwork &amp; blockwork across Sydney
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav background on scroll
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>window.innerHeight*0.7);
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  // mobile menu
+  const tgl=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+  tgl.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.16});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
